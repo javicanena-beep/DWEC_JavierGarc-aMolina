@@ -62,6 +62,21 @@ body.oscuro {
 #form-tarea {
   display: flex;
   gap: 8px;
+}
+
+#error-form {
+  min-height: 1.4em;
+  margin: 4px 0 12px;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+body.oscuro #error-form {
+  color: #ffb4ab;
+}
+
+#btn-limpiar {
+  align-self: center;
   margin-bottom: 24px;
 }
 

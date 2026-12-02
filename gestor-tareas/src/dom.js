@@ -1,6 +1,8 @@
 import { estado } from "./estado.js";
 import { contarCompletadas, contarPendientes } from "./tareas.js";
 
+const btnLimpiar = document.querySelector("#btn-limpiar");
+
 export function render() {
   const lista = document.querySelector("#lista");
   lista.replaceChildren();
@@ -32,6 +34,7 @@ export function render() {
 
   const completadas = contarCompletadas(estado.tareas);
   const pendientes = contarPendientes(estado.tareas);
+  btnLimpiar.disabled = completadas === 0;
   document.querySelector("#resumen").textContent =
     `${completadas} completadas · ${pendientes} pendientes`;
 }
