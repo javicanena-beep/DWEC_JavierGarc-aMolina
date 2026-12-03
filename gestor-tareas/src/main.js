@@ -13,7 +13,7 @@ titulo.textContent = "Gestor de tareas";
 titulo.classList.add("titulo");
 
 console.table(estado.tareas);
-render();
+  render();
 
 const btnTema = document.querySelector("#btn-tema");
 
@@ -35,6 +35,7 @@ document.addEventListener("keydown", (e) => {
 
 const form = document.querySelector("#form-tarea");
 const input = document.querySelector("#input-tarea");
+const inputEtiqueta = document.querySelector("#input-etiqueta");
 const errorForm = document.querySelector("#error-form");
 
 form.addEventListener("submit", (e) => {
@@ -57,8 +58,10 @@ form.addEventListener("submit", (e) => {
   }
 
   errorForm.textContent = "";
-  estado.tareas = agregarTarea(estado.tareas, texto);
+  const etiqueta = inputEtiqueta.value.trim().toLowerCase() || "general";
+  estado.tareas = agregarTarea(estado.tareas, texto, etiqueta);
   input.value = "";
+  inputEtiqueta.value = "";
   input.focus();
   render();
 });
@@ -86,5 +89,38 @@ lista.addEventListener("click", (e) => {
     estado.tareas = borrarTarea(estado.tareas, id);
   }
 
+  render();
+});
+
+const busqueda = document.querySelector("#busqueda");
+busqueda.addEventListener("input", (e) => {
+  estado.busqueda = e.target.value;
+  render();
+});
+
+const selectFiltro = document.querySelector("#filtro-estado");
+selectFiltro.addEventListener("change", (e) => {
+  estado.filtro = e.target.value;
+  render();
+});
+
+const chkPendientesPrimero = document.querySelector("#chk-pendientes-primero");
+chkPendientesPrimero.addEventListener("change", (e) => {
+  estado.pendientesPrimero = e.target.checked;
+  render();
+});
+
+const selectFiltroEtiqueta = document.querySelector("#filtro-etiqueta");
+selectFiltroEtiqueta.addEventListener("change", (e) => {
+  estado.filtroEtiqueta = e.target.value;
+  render();
+});
+
+const btnResetFiltros = document.querySelector("#btn-reset-filtros");
+btnResetFiltros.addEventListener("click", () => {
+  estado.busqueda = "";
+  estado.filtro = "todas";
+  estado.pendientesPrimero = false;
+  estado.filtroEtiqueta = "todas";
   render();
 });
